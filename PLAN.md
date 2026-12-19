@@ -29,7 +29,8 @@
 ### Phase 0: ベースライン
 - [x] Sync fork（2026-12-20完了、fork/upstream とも 874f57b4c で一致確認）
 - [ ] フォークで既存CIを手動実行し結果・時間を記録
-- [ ] QAリポジトリ作成、nightly.yml 初版を workflow_dispatch で実行
+- [x] QAリポジトリ作成（kaburk/basercms-qa、公開）、nightly.yml 配置（2026-12-20）
+- [ ] nightly.yml 初版を workflow_dispatch で実行し結果・時間を記録
 
 ### Phase 1: 夜間検出
 - 毎日深夜、PHP 8.5 のみ（コスト抑制）で上流 5.4.x を checkout して

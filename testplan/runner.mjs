@@ -212,6 +212,24 @@ async function main() {
   fs.writeFileSync(path.join(here, 'results.json'),
     JSON.stringify({ db: env.db, date, version: env.version, results }, null, 2));
   console.log(`results.json と evidence/ に保存した（${results.length}件）`);
+  // GitHub Actions の実行ページに結果表を出す（artifactを落とさなくても内訳が見える）
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const counts = {};
+    for (const r of results) counts[r.result] = (counts[r.result] ?? 0) + 1;
+    const esc = t => String(t).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+    const lines = [
+      `## Test Plan 結果（${env.db}${env.version ? ' / ' + env.version : ''}）`,
+      '',
+      Object.entries(counts).map(([k, v]) => `**${k}: ${v}件**`).join(' / '),
+      '',
+      '| ケース | 結果 | シート記載 | 詳細 |',
+      '|---|---|---|---|',
+      ...results.map(r => `| ${r.id} | ${r.result} | ${r.sheetResult ?? ''}${r.match ? '' : ' ⚠不一致'} | ${esc(r.detail)} |`),
+      '',
+    ];
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n'));
+  }
+
 
   if (writeSheet) {
     const done = await writeResultsToSheet(results.filter(r => r.result !== '対象外'));

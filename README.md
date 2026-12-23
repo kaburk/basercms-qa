@@ -1,4 +1,4 @@
-# basercms-qa
+# basercms-qa / Quality Assurance（品質保証）
 
 baserCMS 5 本体の自動QA実験用リポジトリ。
 

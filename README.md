@@ -1,6 +1,8 @@
 # basercms-qa / Quality Assurance（品質保証）
 
-baserCMS 5 本体の自動QA実験用リポジトリ。
+## baserCMS5の品質保証のための自動化置き場
+
+baserCMS5本体の自動QA実験用リポジトリ。
 
 - 対象: baserproject/basercms 5.4.x（PHP 8.5 / CakePHP 5.2）
 - 目的: 夜間テスト実行、失敗の検出と一覧化、Issue化、修正PRまでの自動化実験

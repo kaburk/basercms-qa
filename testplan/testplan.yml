@@ -101,6 +101,16 @@ jobs:
         with:
           node-version: '22'
 
+      # 画面系ケース（IT-011, IT-016〜020）用の Playwright。
+      # バージョンは上流 tests/e2e/package.json の @playwright/test に合わせる。
+      # スクリーンショットは evidence/<case>/ に保存され artifact に含まれる。
+      - name: Install Playwright
+        working-directory: qa/testplan
+        run: |
+          npm init -y > /dev/null 2>&1 || true
+          npm i --no-save playwright@1.66.1
+          npx playwright install --with-deps chromium
+
       # コマンド系ケース（IT-005 等）はコンテナ内で bin/cake を叩く。
       # runner はホストで動くため、APP_DIR の代わりに docker exec 経由のコマンドを渡す。
       # IT-003/IT-004 は未インストール環境が前提のため、このジョブでは保留になる

@@ -24,6 +24,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CASES, byId } from './cases.mjs';
 import { writeResultsToSheet } from './sheet.mjs';
+import { runUiCase } from './ui.mjs';
 
 if (process.env.INSECURE_TLS === '1') process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
@@ -162,6 +163,11 @@ const impl = {
     }
     return ok('一覧・単一取得まで成功（画面との突き合わせ・一括無効化は未判定）');
   },
+  // 画面系は ui.mjs（Playwright）へ委譲。前提環境が無いものは ui.mjs が保留理由を返す
+  ...Object.fromEntries(
+    ['IT-001', 'IT-002', 'IT-008', 'IT-010', 'IT-011',
+     'IT-016', 'IT-017', 'IT-018', 'IT-019', 'IT-020']
+      .map(id => [id, (log, ctx) => runUiCase(byId[id], ctx, log)])),
 };
 
 // ---------- 実行 ----------
@@ -169,12 +175,12 @@ async function main() {
   console.log(`対象DB: ${env.db} / BASE_URL: ${env.baseUrl || '(未設定)'} / ケース: ${selected.length}件`);
   const plan = selected.map(c => {
     const inDb = c.dbs.includes(env.db);
-    const runnable = inDb && c.status !== 'stub' && impl[c.id];
+    const runnable = inDb && !!impl[c.id];
     return { c, inDb, runnable };
   });
   for (const { c, inDb, runnable } of plan) {
     console.log(`${c.id} [${c.method}/${c.status}] ${c.title} — ` +
-      (!inDb ? `対象外（${env.db}）` : runnable ? '実行' : `保留: ${c.note}`));
+      (!inDb ? `対象外（${env.db}）` : runnable ? (c.status === 'stub' ? '保留（理由を返す）' : '実行') : `保留: ${c.note}`));
   }
   if (dryRun) { console.log('--dry-run のためここまで'); return; }
 
@@ -189,7 +195,7 @@ async function main() {
     if (!inDb) outcome = { result: '対象外', detail: `${env.db} は対象外` };
     else if (!runnable) outcome = hold(c.note);
     else {
-      try { outcome = await impl[c.id](log); }
+      try { outcome = await impl[c.id](log, { ...env, evidenceDir: dir }); }
       catch (e) { outcome = ng(`実行エラー: ${e.message}`); }
     }
     fs.writeFileSync(path.join(dir, `${env.db}.log`),

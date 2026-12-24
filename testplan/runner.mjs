@@ -66,6 +66,7 @@ function runCommand(cmd, cwd) {
 
 async function apiLogin(log) {
   // ログインのペイロード形式は未検証のため email / name の両方を試す
+  let lastStatus = '-', lastBody = '';
   for (const body of [
     { email: env.user, password: env.password },
     { name: env.user, password: env.password },
@@ -75,6 +76,7 @@ async function apiLogin(log) {
       body: JSON.stringify(body),
     });
     const text = await res.text();
+    lastStatus = res.status; lastBody = text.replace(/\s+/g, ' ').slice(0, 200);
     log(`POST users/login.json (${Object.keys(body)[0]}) -> HTTP ${res.status}: ${text.replace(/\s+/g, ' ').slice(0, 200)}`);
     if (res.ok) {
       const json = JSON.parse(text);
@@ -83,7 +85,7 @@ async function apiLogin(log) {
       if (token) return { token, refresh };
     }
   }
-  throw new Error('APIログインに失敗（詳細は証跡ログのHTTPステータスと応答冒頭を確認）');
+  throw new Error(`APIログインに失敗（最終応答 HTTP ${lastStatus} / 冒頭「${lastBody}」）`);
 }
 
 async function apiGet(pathname, token, log) {

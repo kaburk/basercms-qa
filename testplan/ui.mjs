@@ -53,6 +53,10 @@ async function loadPlaywright() {
 }
 
 async function login(page, ctx, log) {
+  const diag = [];
+  page.on('console', m => { if (m.type() === 'error') diag.push(`console: ${m.text().slice(0, 150)}`); });
+  page.on('pageerror', e => diag.push(`pageerror: ${String(e).slice(0, 150)}`));
+  page.on('requestfailed', r => diag.push(`reqfail: ${r.url().slice(0, 100)} ${r.failure()?.errorText || ''}`));
   const res = await page.goto(`${ctx.baseUrl}/baser/admin/baser-core/users/login`,
     { waitUntil: 'domcontentloaded' }).catch(e => { throw new Error(`ログイン画面へ到達できない: ${e.message}`); });
   log(`ログイン画面: HTTP ${res?.status()} ${page.url()}`);
@@ -61,8 +65,17 @@ async function login(page, ctx, log) {
   } catch (e) {
     const title = await page.title().catch(() => '');
     const body = await page.locator('body').innerText().catch(() => '');
+    const html = await page.content().catch(() => '');
+    let probe = '';
+    for (const p of ['/', '/baser/admin/baser-core/users/login']) {
+      try {
+        const r = await page.request.get(`${ctx.baseUrl}${p}`);
+        const t = await r.text();
+        probe += ` [${p} HTTP ${r.status()} ${t.length}bytes ct=${r.headers()['content-type'] || ''} 冒頭「${t.replace(/\s+/g, ' ').slice(0, 120)}」]`;
+      } catch (e2) { probe += ` [${p} 取得失敗 ${e2.message.slice(0, 80)}]`; }
+    }
     await shot(page, ctx, 'login-failed', log);
-    throw new Error(`email入力欄が無い（HTTP ${res?.status()} / URL ${page.url()} / title「${title}」/ 本文冒頭「${body.replace(/\s+/g, ' ').slice(0, 200)}」）`);
+    throw new Error(`email入力欄が無い（HTTP ${res?.status()} / URL ${page.url()} / title「${title}」/ 本文冒頭「${body.replace(/\s+/g, ' ').slice(0, 200)}」/ 生HTML ${html.length}bytes「${html.replace(/\s+/g, ' ').slice(0, 150)}」/ ブラウザ診断「${diag.slice(0, 5).join(' ; ') || 'なし'}」/ 直接取得${probe}）`);
   }
   await page.locator('input[name="password"]').fill(ctx.password);
   await page.locator('input[name="password"]').press('Enter');

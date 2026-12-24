@@ -53,9 +53,17 @@ async function loadPlaywright() {
 }
 
 async function login(page, ctx, log) {
-  await page.goto(`${ctx.baseUrl}/baser/admin/baser-core/users/login`,
-    { waitUntil: 'domcontentloaded' });
-  await page.locator('input[name="email"]').fill(ctx.user);
+  const res = await page.goto(`${ctx.baseUrl}/baser/admin/baser-core/users/login`,
+    { waitUntil: 'domcontentloaded' }).catch(e => { throw new Error(`ログイン画面へ到達できない: ${e.message}`); });
+  log(`ログイン画面: HTTP ${res?.status()} ${page.url()}`);
+  try {
+    await page.locator('input[name="email"]').fill(ctx.user, { timeout: 15000 });
+  } catch (e) {
+    const title = await page.title().catch(() => '');
+    const body = await page.locator('body').innerText().catch(() => '');
+    await shot(page, ctx, 'login-failed', log);
+    throw new Error(`email入力欄が無い（HTTP ${res?.status()} / URL ${page.url()} / title「${title}」/ 本文冒頭「${body.replace(/\s+/g, ' ').slice(0, 200)}」）`);
+  }
   await page.locator('input[name="password"]').fill(ctx.password);
   await page.locator('input[name="password"]').press('Enter');
   await page.waitForURL(url => !url.pathname.endsWith('/users/login'),

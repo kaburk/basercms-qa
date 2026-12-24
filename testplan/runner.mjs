@@ -75,7 +75,7 @@ async function apiLogin(log) {
       body: JSON.stringify(body),
     });
     const text = await res.text();
-    log(`POST users/login.json (${Object.keys(body)[0]}) -> HTTP ${res.status}`);
+    log(`POST users/login.json (${Object.keys(body)[0]}) -> HTTP ${res.status}: ${text.replace(/\s+/g, ' ').slice(0, 200)}`);
     if (res.ok) {
       const json = JSON.parse(text);
       const token = json.access_token ?? json.data?.access_token;
@@ -83,7 +83,7 @@ async function apiLogin(log) {
       if (token) return { token, refresh };
     }
   }
-  throw new Error('APIログインに失敗（管理APIが有効か、認証情報を確認）');
+  throw new Error('APIログインに失敗（詳細は証跡ログのHTTPステータスと応答冒頭を確認）');
 }
 
 async function apiGet(pathname, token, log) {

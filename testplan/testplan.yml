@@ -120,6 +120,8 @@ jobs:
         env:
           CAKE_CMD: docker exec bc-php bin/cake
           VERSION_LABEL: ${{ env.TARGET_REF }}@${{ steps.target.outputs.sha }}
+          # 結果表を結果ログIssueへコメントするため（permissions.issues: write は設定済み）
+          GH_TOKEN: ${{ github.token }}
         run: |
           ARGS=""
           if [ -n "${{ inputs.cases }}" ]; then ARGS="--cases ${{ inputs.cases }}"; fi

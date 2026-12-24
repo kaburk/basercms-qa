@@ -15,6 +15,7 @@
 //   INSTALL_CMD_PORTCHECK  IT-004 用（待ち受けていないポートを指定した install）
 //   VERSION_LABEL   結果に記録するバージョン表記（例 5.4.x@abc1234）
 //   SHEET_ID / GOOGLE_SERVICE_ACCOUNT_JSON  シート書き戻し用（任意）
+//   GH_TOKEN / GITHUB_REPOSITORY  結果ログIssueへのコメント用（任意、Actions上のみ）
 //   INSECURE_TLS=1  自己署名証明書を許容（ローカルDocker用）
 //
 // 判定できないケースは「保留」。OK にしない。
@@ -171,6 +172,46 @@ const impl = {
 };
 
 // ---------- 実行 ----------
+// 結果表をQAリポジトリの結果ログIssueへコメントする。
+// GH_TOKEN（workflowの github.token）と GITHUB_REPOSITORY があるときだけ動く。
+// 失敗してもテスト結果自体は落とさない（ログに残すだけ）。
+const RESULT_LOG_TITLE = 'Test Plan 結果ログ';
+async function postResultsToIssue(body) {
+  const token = process.env.GH_TOKEN;
+  const repo = process.env.GITHUB_REPOSITORY;
+  if (!token || !repo) return;
+  const api = `https://api.github.com/repos/${repo}`;
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json',
+  };
+  try {
+    const list = await fetch(`${api}/issues?state=open&per_page=100`, { headers });
+    if (!list.ok) throw new Error(`Issue一覧取得 ${list.status}`);
+    const issues = await list.json();
+    let issue = issues.find(i => !i.pull_request && i.title === RESULT_LOG_TITLE);
+    if (!issue) {
+      const created = await fetch(`${api}/issues`, {
+        method: 'POST', headers,
+        body: JSON.stringify({
+          title: RESULT_LOG_TITLE,
+          body: 'Test Plan (pilot) のケース別結果を、実行のたびにコメントで残す場所です。',
+        }),
+      });
+      if (!created.ok) throw new Error(`Issue作成 ${created.status}`);
+      issue = await created.json();
+    }
+    const comment = await fetch(`${api}/issues/${issue.number}/comments`, {
+      method: 'POST', headers, body: JSON.stringify({ body }),
+    });
+    if (!comment.ok) throw new Error(`コメント投稿 ${comment.status}`);
+    console.log(`結果表をIssue #${issue.number}「${RESULT_LOG_TITLE}」へコメントした`);
+  } catch (e) {
+    console.log(`結果ログIssueへの投稿は失敗（結果自体には影響なし）: ${e.message}`);
+  }
+}
+
 async function main() {
   console.log(`対象DB: ${env.db} / BASE_URL: ${env.baseUrl || '(未設定)'} / ケース: ${selected.length}件`);
   const plan = selected.map(c => {
@@ -212,23 +253,31 @@ async function main() {
   fs.writeFileSync(path.join(here, 'results.json'),
     JSON.stringify({ db: env.db, date, version: env.version, results }, null, 2));
   console.log(`results.json と evidence/ に保存した（${results.length}件）`);
-  // GitHub Actions の実行ページに結果表を出す（artifactを落とさなくても内訳が見える）
+  // 結果表を作る。実行ページのサマリー（ログインした人向け）と、
+  // QAリポジトリの結果ログIssueへのコメント（マルが読める場所）の両方に出す。
+  // サマリー表は未ログインでは表示されず、artifactも認証が要るため、
+  // Issueコメントが無いとマルはケース別内訳を確認できない（2026-12-24に確認）。
+  const counts = {};
+  for (const r of results) counts[r.result] = (counts[r.result] ?? 0) + 1;
+  const esc = t => String(t).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+  const runUrl = process.env.GITHUB_SERVER_URL && process.env.GITHUB_REPOSITORY && process.env.GITHUB_RUN_ID
+    ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
+    : '';
+  const lines = [
+    `## Test Plan 結果（${env.db}${env.version ? ' / ' + env.version : ''}）`,
+    '',
+    Object.entries(counts).map(([k, v]) => `**${k}: ${v}件**`).join(' / '),
+    ...(runUrl ? ['', `実行: ${runUrl}`] : []),
+    '',
+    '| ケース | 結果 | シート記載 | 詳細 |',
+    '|---|---|---|---|',
+    ...results.map(r => `| ${r.id} | ${r.result} | ${r.sheetResult ?? ''}${r.match ? '' : ' ⚠不一致'} | ${esc(r.detail)} |`),
+    '',
+  ];
   if (process.env.GITHUB_STEP_SUMMARY) {
-    const counts = {};
-    for (const r of results) counts[r.result] = (counts[r.result] ?? 0) + 1;
-    const esc = t => String(t).replace(/\|/g, '\\|').replace(/\n/g, ' ');
-    const lines = [
-      `## Test Plan 結果（${env.db}${env.version ? ' / ' + env.version : ''}）`,
-      '',
-      Object.entries(counts).map(([k, v]) => `**${k}: ${v}件**`).join(' / '),
-      '',
-      '| ケース | 結果 | シート記載 | 詳細 |',
-      '|---|---|---|---|',
-      ...results.map(r => `| ${r.id} | ${r.result} | ${r.sheetResult ?? ''}${r.match ? '' : ' ⚠不一致'} | ${esc(r.detail)} |`),
-      '',
-    ];
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n'));
   }
+  await postResultsToIssue(lines.join('\n'));
 
 
   if (writeSheet) {

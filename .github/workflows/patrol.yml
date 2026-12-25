@@ -1,0 +1,39 @@
+# 巡回テスト（patrol/）。手で流す。DBごとに別のジョブで同時に動かす
+name: Patrol
+on:
+  workflow_dispatch:
+    inputs:
+      target-repo: { description: '調べるリポジトリ', default: 'https://github.com/baserproject/basercms.git' }
+      target-ref: { description: '調べるブランチかコミット（全桁）', default: '5.4.x' }
+      dbs: { description: 'DB（JSONの配列）', default: '["mysql"]' }
+      pick: { description: 'スクリプト名の一部（空白区切り。空なら全部）', default: 'it-046' }
+permissions: { contents: read }
+concurrency: { group: patrol, cancel-in-progress: false }
+jobs:
+  patrol:
+    name: ${{ matrix.db }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy: { fail-fast: false, matrix: { db: '${{ fromJSON(inputs.dbs) }}' } }
+    env: { QA_HOME: '${{ github.workspace }}/.work', TARGET_REPO: '${{ inputs.target-repo }}', TARGET_REF: '${{ inputs.target-ref }}', DB: '${{ matrix.db }}', PICK: '${{ inputs.pick }}', TZ: Asia/Tokyo }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: 道具を入れる
+        working-directory: patrol
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q sqlite3 imagemagick fonts-noto-cjk
+          npm i --no-save --prefix . playwright@1.66.0 && npx playwright install --with-deps chromium
+          for h in pt-mysql pt-pg pt-sqlite en.pt-mysql en.pt-pg en.pt-sqlite; do echo "127.0.0.1 $h.localhost" | sudo tee -a /etc/hosts > /dev/null; done
+      # コンテナの中で作られたファイル（root・www-data）を書き換えるので、root で動かす
+      - name: 環境を作る
+        run: sudo -E env "PATH=$PATH" patrol/setup.sh "$DB"
+      - name: 巡回する
+        run: sudo -E env "PATH=$PATH" PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright" patrol/run.sh "$DB" $PICK
+      - name: まとめ
+        if: always()
+        run: cat patrol/out/patrol-"$DB"/summary.md >> "$GITHUB_STEP_SUMMARY" || true; sudo chmod -R a+rX patrol/out || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'patrol-${{ matrix.db }}-${{ github.run_id }}', path: patrol/out/, retention-days: 14, if-no-files-found: ignore }

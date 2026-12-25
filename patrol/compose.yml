@@ -1,0 +1,42 @@
+# 巡回テスト用の使い捨て環境。QA_HOME の src-<DB> を setup.sh が用意する
+name: patrol
+x-php: &php
+  image: ${QA_PHP_IMAGE:-baserproject/basercms:php8.5}
+  environment: { XDEBUG_MODE: "off", COMPOSER_ALLOW_SUPERUSER: 1, TZ: "Asia/Tokyo" }
+  command: bash -c "cp /var/www/html/docker/msmtp/msmtprc /etc/msmtprc && apache2-foreground"
+services:
+  pt-mysql-db:
+    container_name: pt-mysql-db
+    image: mysql:8.0
+    profiles: [mysql]
+    environment: { MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: basercms, TZ: "Asia/Tokyo" }
+    command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci --innodb-use-native-aio=0 --default_authentication_plugin=mysql_native_password
+  pt-mysql-php:
+    <<: *php
+    container_name: pt-mysql-php
+    profiles: [mysql]
+    volumes: ["${QA_HOME}/src-mysql:/var/www/html", "./php.ini:/usr/local/etc/php/conf.d/99-custom.ini:ro", "./umask.php:/etc/patrol-umask.php:ro"]
+    ports: ["127.0.0.1:56081:80"]
+  pt-pg-db:
+    container_name: pt-pg-db
+    image: postgres:16
+    profiles: [pg]
+    environment: { POSTGRES_USER: root, POSTGRES_PASSWORD: root, POSTGRES_DB: basercms, TZ: "Asia/Tokyo" }
+  pt-pg-php:
+    <<: *php
+    container_name: pt-pg-php
+    profiles: [pg]
+    volumes: ["${QA_HOME}/src-pg:/var/www/html", "./php.ini:/usr/local/etc/php/conf.d/99-custom.ini:ro", "./umask.php:/etc/patrol-umask.php:ro"]
+    ports: ["127.0.0.1:57081:80"]
+  pt-sqlite-php:
+    <<: *php
+    container_name: pt-sqlite-php
+    profiles: [sqlite]
+    volumes: ["${QA_HOME}/src-sqlite:/var/www/html", "./php.ini:/usr/local/etc/php/conf.d/99-custom.ini:ro", "./umask.php:/etc/patrol-umask.php:ro"]
+    ports: ["127.0.0.1:58081:80"]
+  # メールは外へ出さない。msmtprc の宛先 bc-smtp を、このネットワークの中だけで名前解決させる
+  pt-smtp:
+    container_name: pt-smtp
+    image: sj26/mailcatcher:latest
+    ports: ["127.0.0.1:56080:1080"]
+    networks: { default: { aliases: [bc-smtp] } }

@@ -1,0 +1,1866 @@
+{
+ "version": "5.4.x@2a91a6c",
+ "cases": {
+  "IT-001": {
+   "ok": 10,
+   "ng": [
+    "未インストールで /about → http://qa-sqlite.localhost:48081/about 500 Error: Missing Datasource Configuration",
+    "未インストールで /baser/admin → http://qa-sqlite.localhost:48081/baser/admin 500 Error: Missing Datasource C",
+    "Step3へ http://qa-sqlite.localhost:48081/baser/admin/bc-installer/installations/step2 本文の文字数=0"
+   ]
+  },
+  "IT-002": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-003": {
+   "ok": 0,
+   "ng": []
+  },
+  "IT-006": {
+   "ok": 0,
+   "ng": []
+  },
+  "IT-007": {
+   "ok": 0,
+   "ng": []
+  },
+  "IT-010": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-011": {
+   "ok": 6,
+   "ng": []
+  },
+  "IT-012": {
+   "ok": 5,
+   "ng": [
+    "バックアップのAPI 500 text/html; charset=UTF-8 0バイト "
+   ]
+  },
+  "IT-013": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-014": {
+   "ok": 7,
+   "ng": []
+  },
+  "IT-015": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-030": {
+   "ok": 7,
+   "ng": []
+  },
+  "IT-031": {
+   "ok": 3,
+   "ng": []
+  },
+  "IT-032": {
+   "ok": 7,
+   "ng": [
+    "アンインストールのAPI 500 データベース処理中にエラーが発生しました。",
+    "インストールのAPI 200 プラグイン「BcFavorite」をインストールしました。",
+    "失敗のあとテーブルが残らない"
+   ]
+  },
+  "IT-033": {
+   "ok": 2,
+   "ng": []
+  },
+  "IT-034": {
+   "ok": 2,
+   "ng": []
+  },
+  "IT-035": {
+   "ok": 6,
+   "ng": []
+  },
+  "IT-039": {
+   "ok": 6,
+   "ng": []
+  },
+  "IT-040": {
+   "ok": 8,
+   "ng": []
+  },
+  "IT-045": {
+   "ok": 10,
+   "ng": []
+  },
+  "IT-046": {
+   "ok": 4,
+   "ng": [
+    "公開側 3件・古い順 4,3,2",
+    "2ページ目 1"
+   ]
+  },
+  "IT-047": {
+   "ok": 7,
+   "ng": []
+  },
+  "IT-048": {
+   "ok": 9,
+   "ng": []
+  },
+  "IT-051": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-052": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-054": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-055": {
+   "ok": 3,
+   "ng": []
+  },
+  "IT-056": {
+   "ok": 6,
+   "ng": []
+  },
+  "IT-057": {
+   "ok": 6,
+   "ng": []
+  },
+  "IT-059": {
+   "ok": 11,
+   "ng": []
+  },
+  "IT-060": {
+   "ok": 8,
+   "ng": []
+  },
+  "IT-061": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-062": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-063": {
+   "ok": 6,
+   "ng": [
+    "自分の孫を親にする 500 データベース処理中にエラーが発生しました。 \"\" cat1 -cat1-1 cat2 qa-p1 -qa-ch --qa-gr qa-p2"
+   ]
+  },
+  "IT-064": {
+   "ok": 16,
+   "ng": []
+  },
+  "IT-065": {
+   "ok": 10,
+   "ng": []
+  },
+  "IT-066": {
+   "ok": 2,
+   "ng": []
+  },
+  "IT-067": {
+   "ok": 3,
+   "ng": []
+  },
+  "IT-068": {
+   "ok": 2,
+   "ng": []
+  },
+  "IT-069": {
+   "ok": 14,
+   "ng": []
+  },
+  "IT-077": {
+   "ok": 13,
+   "ng": []
+  },
+  "IT-079": {
+   "ok": 9,
+   "ng": []
+  },
+  "IT-080": {
+   "ok": 16,
+   "ng": []
+  },
+  "IT-083": {
+   "ok": 1,
+   "ng": []
+  },
+  "IT-084": {
+   "ok": 25,
+   "ng": []
+  },
+  "IT-086": {
+   "ok": 12,
+   "ng": [
+    "条件なし 画面21 API22  差 メインサイト / ",
+    "公開 画面20 API21  差 メインサイト / ",
+    "％ 画面21 API22  差 メインサイト / "
+   ]
+  },
+  "IT-088": {
+   "ok": 14,
+   "ng": []
+  },
+  "IT-089": {
+   "ok": 5,
+   "ng": [
+    "移動 500 データベース処理中にエラーが発生しました。同一URLのコンテンツが存在するため処理に失敗しました。（現在のサイトに存在しない場合は、関連サイトに存在します） /about"
+   ]
+  },
+  "IT-090": {
+   "ok": 11,
+   "ng": []
+  },
+  "IT-091": {
+   "ok": 9,
+   "ng": [
+    "自分の中へ移す 500 データベース処理中にエラーが発生しました。"
+   ]
+  },
+  "IT-092": {
+   "ok": 8,
+   "ng": [
+    "コピーのアイキャッチ  403",
+    "元を消したあと 403（元のファイル 404）"
+   ]
+  },
+  "IT-094": {
+   "ok": 6,
+   "ng": []
+  },
+  "IT-095": {
+   "ok": 7,
+   "ng": []
+  },
+  "IT-096": {
+   "ok": 6,
+   "ng": [
+    "サイトのルートは消せない 200 コンテンツ: メインサイトを削除しました。"
+   ]
+  },
+  "IT-097": {
+   "ok": 4,
+   "ng": [
+    "3つとも戻る",
+    "公開側 404,404,200（公開中だったもの）",
+    "3つとも戻る",
+    "公開側 404,404,200（公開中だったもの）"
+   ]
+  },
+  "IT-098": {
+   "ok": 10,
+   "ng": [
+    "画面 ゴミ箱が空",
+    "実体の行が無い 11/3/10/0/0",
+    "API ゴミ箱が空",
+    "実体の行が無い 11/3/10/0/0"
+   ]
+  },
+  "IT-100": {
+   "ok": 19,
+   "ng": []
+  },
+  "IT-101": {
+   "ok": 26,
+   "ng": []
+  },
+  "IT-102": {
+   "ok": 3,
+   "ng": [
+    "ログインしたプレビュー（開始前） 404",
+    "ログインしたプレビュー（終了後）"
+   ]
+  },
+  "IT-104": {
+   "ok": 8,
+   "ng": [
+    "移動 404 データが見つかりません。 QA改名2|/en/qa-rp2|30|1",
+    "フォルダの削除 en index about news qa-rf"
+   ]
+  },
+  "IT-105": {
+   "ok": 7,
+   "ng": [
+    "子フォルダの中も引き継ぐ 200"
+   ]
+  },
+  "IT-108": {
+   "ok": 8,
+   "ng": []
+  },
+  "IT-110": {
+   "ok": 14,
+   "ng": [
+    "ブログをゴミ箱へ移すと記事が検索に出ない /qa-blog/archives/1,/qa-blog/archives/2,/qa-blog/archives/3,/qa-blog/archives/4"
+   ]
+  },
+  "IT-113": {
+   "ok": 6,
+   "ng": [
+    "ゴミ箱に入る",
+    "pages/view/abc.json 500"
+   ]
+  },
+  "IT-116": {
+   "ok": 12,
+   "ng": []
+  },
+  "IT-118": {
+   "ok": 4,
+   "ng": [
+    "非公開 管理者 そのまま・preview・force 404,404,404",
+    "非公開 運営者 そのまま・preview・force 404,404,404",
+    "期間の外 管理者 そのまま・preview・force 404,404,404",
+    "期間の外 運営者 そのまま・preview・force 404,404,404"
+   ]
+  },
+  "IT-120": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-121": {
+   "ok": 9,
+   "ng": [
+    "edit.jsonで件名だけ変えても、送信先は残る 「」"
+   ]
+  },
+  "IT-122": {
+   "ok": 9,
+   "ng": []
+  },
+  "IT-123": {
+   "ok": 15,
+   "ng": [
+    "フィールドも同じ"
+   ]
+  },
+  "IT-124": {
+   "ok": 13,
+   "ng": []
+  },
+  "IT-125": {
+   "ok": 25,
+   "ng": [
+    "id 500 データベース処理中にエラーが発生しました。 \"\"",
+    "id は500でない",
+    "created 500 データベース処理中にエラーが発生しました。 \"\"",
+    "created は500でない",
+    "modified 500 データベース処理中にエラーが発生しました。 \"\"",
+    "modified は500でない"
+   ]
+  },
+  "IT-126": {
+   "ok": 9,
+   "ng": []
+  },
+  "IT-127": {
+   "ok": 10,
+   "ng": []
+  },
+  "IT-128": {
+   "ok": 8,
+   "ng": []
+  },
+  "IT-129": {
+   "ok": 9,
+   "ng": []
+  },
+  "IT-130": {
+   "ok": 43,
+   "ng": [
+    "メール 1000001",
+    "メール 2026/12/25",
+    "メール 隠し値",
+    "詳細 1000001",
+    "詳細 2026/12/25",
+    "CSV 1000001",
+    "CSV 2026/12/25"
+   ]
+  },
+  "IT-131": {
+   "ok": 16,
+   "ng": []
+  },
+  "IT-132": {
+   "ok": 22,
+   "ng": []
+  },
+  "IT-133": {
+   "ok": 12,
+   "ng": []
+  },
+  "IT-134": {
+   "ok": 7,
+   "ng": []
+  },
+  "IT-135": {
+   "ok": 6,
+   "ng": [
+    "BcColumnでも設定した完了文が出る",
+    "BcColumnの自動の移動の指定",
+    "BcColumnで移る http://qa-sqlite.localhost:48081/contact/thanks"
+   ]
+  },
+  "IT-140": {
+   "ok": 13,
+   "ng": [
+    "二重にならない"
+   ]
+  },
+  "IT-141": {
+   "ok": 14,
+   "ng": []
+  },
+  "IT-142": {
+   "ok": 6,
+   "ng": []
+  },
+  "IT-143": {
+   "ok": 8,
+   "ng": [
+    "複数の選択も保存される"
+   ]
+  },
+  "IT-144": {
+   "ok": 24,
+   "ng": []
+  },
+  "IT-146": {
+   "ok": 8,
+   "ng": [
+    "無効の値は保存されない"
+   ]
+  },
+  "IT-148": {
+   "ok": 16,
+   "ng": []
+  },
+  "IT-149": {
+   "ok": 7,
+   "ng": []
+  },
+  "IT-150": {
+   "ok": 18,
+   "ng": [
+    "64文字を超える: テーブル「QA64文字を超える」を追加しました  定義 1 テーブル 1"
+   ]
+  },
+  "IT-151": {
+   "ok": 16,
+   "ng": []
+  },
+  "IT-152": {
+   "ok": 16,
+   "ng": []
+  },
+  "IT-153": {
+   "ok": 28,
+   "ng": [
+    "index?type=BcCcText 500 undefined An Internal Error Has Occurred."
+   ]
+  },
+  "IT-155": {
+   "ok": 18,
+   "ng": []
+  },
+  "IT-156": {
+   "ok": 13,
+   "ng": [
+    "ゴミ箱に入る 「」 残り 0"
+   ]
+  },
+  "IT-157": {
+   "ok": 12,
+   "ng": [
+    "% と _ が任意の文字にならない %:25 _:25",
+    "一覧のエスケープは1回だけ &lt;b&gt;&amp;amp;&lt;/b&gt;</a>      </td> | &amp;lt;b&amp;gt;&amp;amp;amp;&amp;lt;/b",
+    "limit=abc 500"
+   ]
+  },
+  "IT-158": {
+   "ok": 5,
+   "ng": [
+    "公開側 500",
+    "API 本文に custom_table_id なし 500 データベース処理中にエラーが発生しました。 \"\" 行 0"
+   ]
+  },
+  "IT-159": {
+   "ok": 6,
+   "ng": [
+    "最大文字数: エントリー「題最大文字数」を追加しました。 ",
+    "同じ名前: エントリー「題同じ名前」を追加しました。 ",
+    "スラッシュの名前: エントリー「題スラッシュの名前」を追加しました。 ",
+    "空白の名前: エントリー「題空白の名前」を追加しました。 ",
+    "長いタイトル: エントリー「題あああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ"
+   ]
+  },
+  "IT-160": {
+   "ok": 12,
+   "ng": []
+  },
+  "IT-161": {
+   "ok": 10,
+   "ng": [
+    "API 200 フィールド「件b」を削除しました。 \"\" 1件 ファイル 4/custom_entries/2026/12/00000003_fl.png,4/custom_entries/2026/"
+   ]
+  },
+  "IT-165": {
+   "ok": 11,
+   "ng": [
+    "非公開の関連先は出ない",
+    "関連先を削除 1 公開側 404 編集 200 一覧 404 ",
+    "関連先を削除で、公開側の詳細が 404",
+    "関連先を削除 2 公開側 404 編集 200 一覧 404 ",
+    "関連先を削除で、公開側の詳細が 404"
+   ]
+  },
+  "IT-167": {
+   "ok": 21,
+   "ng": [
+    "?limit=abc 500 0件 ",
+    "?sort[]=a 500 0件 ",
+    "?direction[]=a 500 0件 ",
+    "?creator_id=abc 500 0件 ",
+    "?publishedYear=abc 500 0件 "
+   ]
+  },
+  "IT-168": {
+   "ok": 9,
+   "ng": [
+    "% _ 9 9"
+   ]
+  },
+  "IT-169": {
+   "ok": 18,
+   "ng": [
+    "空  200"
+   ]
+  },
+  "IT-170": {
+   "ok": 14,
+   "ng": [
+    "アーカイブにページ送りがある",
+    "archives/sel/A%252FB 404 0件 期待 3",
+    "archives/sel/%2525 200 0件 期待 3",
+    "archives/sel2/%E8%B5%A4 200 10件 期待 1",
+    "year/2025 500 0件 期待 6",
+    "year/2026 500 0件 期待 10",
+    "年別にページ送りがある",
+    "archives/rel/abc が404でない 200",
+    "year/abc 500 0件",
+    "year/abc が404でない 500",
+    "year/9999 500 0件",
+    "year/2026abc 500 0件",
+    "year/2026abc が404でない 500",
+    "year/99999999999999 500 0件"
+   ]
+  },
+  "IT-174": {
+   "ok": 15,
+   "ng": [
+    "BcColumn.default 定義とエントリー用のテーブルが合う",
+    "BcThemeSampleを適用 定義とエントリー用のテーブルが合う",
+    "BcThemeSample.default 定義とエントリー用のテーブルが合う",
+    "BcColumnを適用 定義とエントリー用のテーブルが合う",
+    "BcColumn.default 定義とエントリー用のテーブルが合う"
+   ]
+  },
+  "IT-175": {
+   "ok": 41,
+   "ng": [
+    "前 年別 500",
+    "足したあと 年別 500",
+    "消したあと 年別 500"
+   ]
+  },
+  "IT-178": {
+   "ok": 9,
+   "ng": []
+  },
+  "IT-179": {
+   "ok": 15,
+   "ng": []
+  },
+  "IT-189": {
+   "ok": 25,
+   "ng": []
+  },
+  "IT-192": {
+   "ok": 20,
+   "ng": [
+    "記号 302 /baser/admin/baser-core/user_groups/index 新規ユーザーグループ「<b>」を追加しました。 ",
+    "API user_groups/add 500 データベース処理中にエラーが発生しました。 \"\"",
+    "API user_groups/edit/2 400 入力エラーです。内容を修正してください。 {\"auth_prefix\":{\"_empty\":\"認証プレフィックスを選択してください。\"}}"
+   ]
+  },
+  "IT-193": {
+   "ok": 10,
+   "ng": []
+  },
+  "IT-194": {
+   "ok": 14,
+   "ng": [
+    "メソッドをPOSTだけに 302 /baser/admin/baser-core/permission_groups/edit/2/73 ルールグループ「QA変えた」を更新しました。 保存 POST ",
+    "API index 400"
+   ]
+  },
+  "IT-195": {
+   "ok": 8,
+   "ng": []
+  },
+  "IT-196": {
+   "ok": 38,
+   "ng": [
+    "API edit/354 {\"name\":\"x\"} 400 入力エラーです。内容を修正してください。 {\"user_group_id\":{\"_required\":\"This field is requ"
+   ]
+  },
+  "IT-197": {
+   "ok": 9,
+   "ng": [
+    "画面で拒否を下に"
+   ]
+  },
+  "IT-199": {
+   "ok": 11,
+   "ng": []
+  },
+  "IT-201": {
+   "ok": 21,
+   "ng": []
+  },
+  "IT-202": {
+   "ok": 8,
+   "ng": [
+    "sites/index.json?limit=abc 500",
+    "sites/index.json?status=abc 500"
+   ]
+  },
+  "IT-203": {
+   "ok": 50,
+   "ng": [
+    "エイリアス空 302 /baser/admin/baser-core/sites/edit/4 サイト「QA」を追加しました。 "
+   ]
+  },
+  "IT-204": {
+   "ok": 21,
+   "ng": [
+    "検索インデックス /en/index /en/about /en/news/ /en/news/archives/1 /en/news/archives/2 /en/news/archives/3 /"
+   ]
+  },
+  "IT-205": {
+   "ok": 23,
+   "ng": [
+    "　リンクに /en/ が無い /en/,/en/index,/en/news/",
+    "　リンクに /en/ が無い /en/,/en/news/",
+    "別ドメイン http://other.localhost:48081/news/archives/en-post 404 Error｜QA sqlite "
+   ]
+  },
+  "IT-207": {
+   "ok": 15,
+   "ng": []
+  },
+  "IT-208": {
+   "ok": 23,
+   "ng": [
+    "SP クエリ /about?a=1&b=2 302 /s/about ",
+    "同一URL SP /about 500  ",
+    "同じURLでSPの内容 Error｜QA sqlite"
+   ]
+  },
+  "IT-210": {
+   "ok": 7,
+   "ng": [
+    "API テーマ「Nashi」 200 サイト「en」を更新しました。 \"\" 保存「Nashi」 /en/ 500 ",
+    "API テーマ「../」 200 サイト「en」を更新しました。 \"\" 保存「../」 /en/ 500 ",
+    "API テーマ「../../etc」 200 サイト「en」を更新しました。 \"\" 保存「../../etc」 /en/ 500 ",
+    "API テーマ「<b>」 200 サイト「en」を更新しました。 \"\" 保存「<b>」 /en/ 500 ",
+    "API テーマ「bc_column」 200 サイト「en」を更新しました。 \"\" 保存「bc_column」 /en/ 500 "
+   ]
+  },
+  "IT-211": {
+   "ok": 18,
+   "ng": []
+  },
+  "IT-214": {
+   "ok": 1,
+   "ng": [
+    "/tags/ 200 メイン true en true",
+    "/en/tags/ 200 メイン true en true"
+   ]
+  },
+  "IT-217": {
+   "ok": 20,
+   "ng": [
+    "そのまま保存しても設定が変わらない 2|en|en|BcFront|1||english|0|0|1|0|1→2|en|en||1||english|0||1|0|1 ／ 3|s|s||1|smart"
+   ]
+  },
+  "IT-232": {
+   "ok": 13,
+   "ng": []
+  },
+  "IT-233": {
+   "ok": 8,
+   "ng": []
+  },
+  "IT-243": {
+   "ok": 20,
+   "ng": [
+    "ルートのlft 直る",
+    "全部1に 直る"
+   ]
+  },
+  "IT-245": {
+   "ok": 9,
+   "ng": []
+  },
+  "IT-247": {
+   "ok": 20,
+   "ng": [
+    "API t.txt 500 データベース処理中にエラーが発生しました。ZIPファイルの展開に失敗しました。 \"\"",
+    "API half.zip 500 データベース処理中にエラーが発生しました。ZIPファイルの展開に失敗しました。 \"\""
+   ]
+  },
+  "IT-248": {
+   "ok": 8,
+   "ng": []
+  },
+  "IT-251": {
+   "ok": 3,
+   "ng": [
+    "そのまま保存しても同じ 消えた「」 増えた「use_contents_folder_forbidden|0」"
+   ]
+  },
+  "IT-252": {
+   "ok": 11,
+   "ng": [
+    "APIの値 {\"large_width\":\"400\",\"large_height\":\"300\",\"midium_width\":\"200\",\"midium_height\":\"120\",\"small_wi",
+    "大きさ .jpg=1200x900 __large.jpg=400x300 __midium.jpg=160x120 __mobile_large.jpg=90x67 __mobile_small.j",
+    "正方形 160x120 90x67"
+   ]
+  },
+  "IT-253": {
+   "ok": 25,
+   "ng": [
+    "APIでファイルだけを送る 400 入力エラーです。内容を修正してください。 {\"name\":{\"fileCheck\":\"ファイルのアップロード制限を超えています。\"}}"
+   ]
+  },
+  "IT-255": {
+   "ok": 24,
+   "ng": []
+  },
+  "IT-258": {
+   "ok": 22,
+   "ng": [
+    "カテゴリを消してもファイルが一覧に残る"
+   ]
+  },
+  "IT-262": {
+   "ok": 20,
+   "ng": []
+  },
+  "IT-263": {
+   "ok": 15,
+   "ng": [
+    "下書きを使わないフィールドで「下に要素を追加」 Cannot read properties of undefined (reading 'containerElement')",
+    "　下に足す locator.click: Timeout 4000ms exceeded. Cannot read properties of undefined (reading 'blockMen"
+   ]
+  },
+  "IT-272": {
+   "ok": 8,
+   "ng": []
+  },
+  "IT-273": {
+   "ok": 37,
+   "ng": [
+    "API GET index.json?limit=abc \"\" 500 An Internal Error Has Occurred. \"\"",
+    "API GET index.json?limit[]=1 \"\" 500 An Internal Error Has Occurred. \"\"",
+    "API GET view/abc.json \"\" 500 データベース処理中にエラーが発生しました。 \"\"",
+    "API POST delete/abc.json \"\" 500 データベース処理中にエラーが発生しました。 \"\""
+   ]
+  },
+  "IT-274": {
+   "ok": 36,
+   "ng": [
+    "サイト内検索の「タイトルを表示」を切る QA検索 カテゴリ 指定しない サービス 試しのフォルダ QA最近 メールフォーム機能について説明します ブログ機能につ"
+   ]
+  },
+  "IT-281": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-282": {
+   "ok": 40,
+   "ng": [
+    "優先度 \"2\" 200 検索インデックス「会社案内」の優先度を変更しました。 \"\" 保存 2",
+    "優先度 \"-1\" 200 検索インデックス「会社案内」の優先度を変更しました。 \"\" 保存 -1",
+    "優先度 \"abc\" 200 検索インデックス「会社案内」の優先度を変更しました。 \"\" 保存 abc",
+    "優先度 \"\" 200 検索インデックス「会社案内」の優先度を変更しました。 \"\" 保存 ",
+    "優先度 [\"1\"] 200 検索インデックス「会社案内」の優先度を変更しました。 \"\" 保存 ",
+    "優先度 \"0.55\" 200 検索インデックス「会社案内」の優先度を変更しました。 \"\" 保存 0.55",
+    "優先度 \"1e9\" 200 検索インデックス「会社案内」の優先度を変更しました。 \"\" 保存 1e9",
+    "優先度 null 200 検索インデックス「会社案内」の優先度を変更しました。 \"\" 保存 ",
+    "API GET index.json?type[]=1 \"\" 500 An Internal Error Has Occurred. \"\"",
+    "API GET index.json?m[]=1 \"\" 500 An Internal Error Has Occurred. \"\"",
+    "API GET index.json?priority[]=1 \"\" 500 An Internal Error Has Occurred. \"\"",
+    "API POST change_priority/abc.json {\"priority\":\"0.1\"} 500 データベース処理中にエラーが発生しました。 \"\"",
+    "API POST delete/abc.json \"\" 500 データベース処理中にエラーが発生しました。 \"\"",
+    "画面 index?type[]=1 500",
+    "画面 index?priority=abc 500",
+    "画面 index?page=999 500",
+    "画面 index?sort=abc 500",
+    "画面 index?keyword[]=a 500",
+    "画面 index?folder_id=abc 500",
+    "　変更 索引の記事|/news/archives/3|1",
+    "　検索除外 索引の記事|/news/archives/3|1",
+    "ツリーを動かしたあとのフォルダの絞り込み（サービス） /service/service2,/service/service3",
+    "　（試しのフォルダ、ブログを移した） /qa-folder/qa-page2,/qa-folder/qa-page3,/qa-folder/qa-draft,/qa-blog/,/qa-blog/ar"
+   ]
+  },
+  "IT-283": {
+   "ok": 12,
+   "ng": [
+    "非公開・期間外が公開として入らない",
+    "--parent-content-id 9999 NG 2026-12-23 03:31:25 warning: Attempt to read property \"lft\" on null in /"
+   ]
+  },
+  "IT-284": {
+   "ok": 48,
+   "ng": [
+    "「A&B」 200 0件",
+    "「it's」 200 0件",
+    "「\"引用\"」 200 0件",
+    "「%」 200 10件（ほかのものも出る）",
+    "「_」 200 10件（ほかのものも出る）",
+    "「©」 200 0件",
+    "「hidden」 200 1件",
+    "「ああああああああああああああああああああああああああああああ」 414 0件",
+    "URL ?q[]=a&s=1 500",
+    "URL ?q=a&m[]=1 500",
+    "URL ?type[]=1 500"
+   ]
+  },
+  "IT-285": {
+   "ok": 31,
+   "ng": [
+    "?type[]=1 500 0 An Internal Error Has Occurred.",
+    "?model[]=1 500 0 An Internal Error Has Occurred.",
+    "?priority[]=1 500 0 An Internal Error Has Occurred."
+   ]
+  },
+  "IT-286": {
+   "ok": 3,
+   "ng": []
+  },
+  "IT-287": {
+   "ok": 22,
+   "ng": []
+  },
+  "IT-289": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-290": {
+   "ok": 11,
+   "ng": []
+  },
+  "IT-291": {
+   "ok": 41,
+   "ng": [
+    "verify {\"valid\":true,\"client_id\":\"http://qa-sqlite.localhost:48081/bc-mcp\",\"user_id\":\"1\",\"scope\":\"mc",
+    "client-info {\"client_id\":\"http://qa-sqlite.localhost:48081/bc-mcp\",\"scopes\":null,\"authenticated\":tru",
+    "　ほかのクライアントの番号を渡しても自分の情報 {\"client_id\":\"http://qa-sqlite.localhost:48081/bc-mcp\",\"scopes\":null,\"authen",
+    "OPTIONS /bc-mcp/oauth2/authorize 302 origin=undefined methods=undefined",
+    "/mcp でも使える"
+   ]
+  },
+  "IT-292": {
+   "ok": 51,
+   "ng": []
+  },
+  "IT-293": {
+   "ok": 73,
+   "ng": [
+    "serverInfo 403 誤り: Forbidden: You do not have permission to perform this action.",
+    "addBlogContent statusを一覧の型（数）で 200 誤り: Error: BcMcp\\Mcp\\BcBlog\\BlogContentsTool::addBlogContent(): A",
+    "editBlogContent statusを数で 200 誤り: Error: BcMcp\\Mcp\\BcBlog\\BlogContentsTool::editBlogContent(): Argum",
+    "　ほかの値が変わらない 404 MCP%E3%83%96%E3%83%AD%E3%82%B0%E6%94%B9|MCPブログ改|0",
+    "getBlogCategories 200 {\"0\":{\"id\":5,\"blog_content_id\":4,\"no\":1,\"name\":\"mcp-cat\",\"title\":\"MCP\\u30ab\\u3",
+    "ブログ記事のアイキャッチ（data URI） 200 誤り: Entity save failure. Found the following errors (eye_catch.fileCheck:",
+    "固定ページのアイキャッチ ok DB ",
+    "getBlogPosts statusを数で 200 誤り: Error: BcMcp\\Mcp\\BcBlog\\BlogPostsTool::getBlogPosts(): Argument #3 ($",
+    "getPage {\"id\":\"abc\"} → 200 Error: BcMcp\\Mcp\\BaserCore\\PagesTool::getPage(): Argument #1 ($id) must b",
+    "getPage {\"id\":[1]} → 200 Error: BcMcp\\Mcp\\BaserCore\\PagesTool::getPage(): Argument #1 ($id) must be ",
+    "getPage {\"id\":100000000000000000000} → 200 Error: BcMcp\\Mcp\\BaserCore\\PagesTool::getPage(): Argument",
+    "getPages {\"limit\":\"abc\"} → 200 Error: BcMcp\\Mcp\\BaserCore\\PagesTool::getPages(): Argument #4 ($limit",
+    "getPages {\"siteId\":\"x\"} → 200 Error: BcMcp\\Mcp\\BaserCore\\PagesTool::getPages(): Argument #2 ($siteId",
+    "addPage {\"title\":[\"a\"]} → 200 Error: BcMcp\\Mcp\\BaserCore\\PagesTool::addPage(): Argument #1 ($title) ",
+    "editBlogCategory {\"id\":5,\"parentId\":5} → 200 ツールの実行中にエラーが発生しました。詳細はサーバーのログを確認してください。",
+    "addBlogContent {\"name\":\"b8\",\"title\":\"x\",\"listCount\":\"abc\",\"template\":\"../x\"} → 200 Error: BcMcp\\Mcp\\",
+    "誤りが、誤りとして返る（isError） {\"jsonrpc\":\"2.0\",\"id\":81,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"content"
+   ]
+  },
+  "IT-294": {
+   "ok": 56,
+   "ng": [
+    "addCustomLink {\"name\":\"mcp_sel\",\"title\":\"MCP選択\",\"customTableId\":4,\"customFieldId\":45,\"status\":true,\"",
+    "getCustomLinks {\"customTableId\":4} 200 {\"results\":[],\"pagination\":{\"page\":1,\"limit\":100,\"count\":0}}",
+    "addCustomContent {\"name\":\"mcp-cc0\",\"title\":\"x\",\"customTableId\":4,\"status\":1} 200 誤り: Error: BcMcp\\Mc",
+    "　URLと公開が変わらない /mcp-cc/|0|MCPコンテンツ",
+    "editCustomEntry {\"customTableId\":4,\"id\":1,\"title\":\"MCPエントリー改\"} 200 誤り: Entity save failure. Found th",
+    "getCustomEntries {\"customTableId\":\"x\"} → 200 Error: BcMcp\\Mcp\\BcCustomContent\\CustomEntriesTool::get",
+    "addCustomLink {\"name\":\"mcp_text\",\"title\":\"x\",\"customTableId\":4,\"customFieldId\":44} → 200 ツールの実行中にエラー",
+    "addCustomLink {\"name\":\"mcp_q\",\"title\":\"x\",\"customTableId\":4,\"customFieldId\":999} → 200 ツールの実行中にエラーが発",
+    "editCustomTable 題名だけ ok リンクの数 0",
+    "　エントリーの値が残る {\"id\":1,\"custom_table_id\":4,\"name\":\"mcp-e\",\"title\":\"MCPエントリー\",\"parent_id\":null,\"lft\":nul",
+    "editCustomEntry {\"customTableId\":4,\"id\":1,\"title\":\"MCPエントリー改\",\"customFields\":{\"mcp_text\":\"値B\"}} 200 ",
+    "deleteCustomContent {\"id\":2} 200 誤り: ツールの実行中にエラーが発生しました。詳細はサーバーのログを確認してください。",
+    "deleteCustomField {\"id\":45} 200 誤り: ツールの実行中にエラーが発生しました。詳細はサーバーのログを確認してください。"
+   ]
+  },
+  "IT-297": {
+   "ok": 7,
+   "ng": [
+    "期限切れのアクセストークンが消える"
+   ]
+  },
+  "IT-299": {
+   "ok": 8,
+   "ng": []
+  },
+  "IT-300": {
+   "ok": 25,
+   "ng": [
+    "API POST add.json {} 200 エディタテンプレート「」を追加しました。"
+   ]
+  },
+  "IT-303": {
+   "ok": 27,
+   "ng": [
+    "API edit/abc.json {\"name\":\"x\"} 500 データベース処理中にエラーが発生しました。"
+   ]
+  },
+  "IT-305": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-308": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-309": {
+   "ok": 18,
+   "ng": [
+    "limit=abc 500 undefined An Internal Error Has Occurred.",
+    "空のフォルダ 200 コンテンツフォルダ: QAempty-f を削除しました。 行なし",
+    "　すべてゴミ箱に入る",
+    "ID 1 200 コンテンツフォルダ: メインサイト を削除しました。 行なし 残りの数 0",
+    "トップを消したあとの公開側 404"
+   ]
+  },
+  "IT-318": {
+   "ok": 1,
+   "ng": []
+  },
+  "IT-319": {
+   "ok": 2,
+   "ng": [
+    "同じ接続先で開ける"
+   ]
+  },
+  "IT-323": {
+   "ok": 0,
+   "ng": []
+  },
+  "IT-329": {
+   "ok": 3,
+   "ng": [
+    "分かれた濁点が残らない ﾊ゚ﾝﾌ゚,ﾊ゚ﾝﾌ゚"
+   ]
+  },
+  "IT-330": {
+   "ok": 25,
+   "ng": []
+  },
+  "IT-335": {
+   "ok": 21,
+   "ng": []
+  },
+  "IT-337": {
+   "ok": 3,
+   "ng": [
+    "Blog getPostCount => ERR Cake\\Core\\Exception\\CakeException You must set a pagination instance using ",
+    "Blog getParentCategory => ERR InvalidArgumentException Expression `id` has invalid `null` value. If ",
+    "Custom getEntries => ERR Cake\\Http\\Exception\\NotFoundException 指定されたコンテンツは存在しません。 CustomContentHelpe",
+    "Contents => ERR TypeError BaserCore\\View\\Helper\\BcContentsHelper::isSiteRelated(): Argument #1 ($con"
+   ]
+  },
+  "IT-341": {
+   "ok": 0,
+   "ng": []
+  },
+  "IT-342": {
+   "ok": 12,
+   "ng": []
+  },
+  "IT-346": {
+   "ok": 6,
+   "ng": []
+  },
+  "IT-347": {
+   "ok": 38,
+   "ng": []
+  },
+  "IT-348": {
+   "ok": 43,
+   "ng": []
+  },
+  "IT-353": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-366": {
+   "ok": 13,
+   "ng": []
+  },
+  "IT-367": {
+   "ok": 13,
+   "ng": [
+    "画面 URL名231 302 固定ページ「会社案内」を更新しました。 http://qa-sqlite.localhost:48081/ccccccccccccccccccccccccccc  → D",
+    "画面 説明1000 200 入力エラーです。内容を修正してください。 255文字以内で入力してください。 → DB 0"
+   ]
+  },
+  "IT-368": {
+   "ok": 14,
+   "ng": [
+    "カテゴリの名前51 200 ブログカテゴリー「bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb ",
+    "カテゴリの名前255 200 ブログカテゴリー「ccccccccccccccccccccccccccccccccccccccccccccccccccc ",
+    "タグ101 200 ブログタグ「あ漢😀いいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいい ",
+    "画面 カテゴリの名前51 302 http://qa-sqlite.localhost:48081/baser/admin/bc-blog/blog_ca カテゴリー「eeeeeeeeeeeeeeee"
+   ]
+  },
+  "IT-369": {
+   "ok": 10,
+   "ng": [
+    "21文字は断られる エラー [] 送信ボタン 1"
+   ]
+  },
+  "IT-370": {
+   "ok": 51,
+   "ng": [
+    "エントリーのタイトル256 200 フィールド「あ漢😀いいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいい  DBの文字数 256",
+    "スラッグ256 200 フィールド「QAエントリー」を追加しました。  DBの文字数 256",
+    "テキスト21 200 フィールド「QAエントリー」を追加しました。  DBの文字数 21"
+   ]
+  },
+  "IT-372": {
+   "ok": 9,
+   "ng": []
+  },
+  "IT-373": {
+   "ok": 7,
+   "ng": []
+  },
+  "IT-374": {
+   "ok": 54,
+   "ng": [
+    "管理画面 bc-blog/blog_posts/index/1 page=-1 500",
+    "管理画面 bc-blog/blog_posts/index/1 page=abc 500"
+   ]
+  },
+  "IT-376": {
+   "ok": 12,
+   "ng": []
+  },
+  "IT-377": {
+   "ok": 17,
+   "ng": []
+  },
+  "IT-378": {
+   "ok": 4,
+   "ng": []
+  },
+  "ST-003": {
+   "ok": 11,
+   "ng": [
+    "フォームの送信 http://qa-sqlite.localhost:48081/toshi-form/ action=[\"/toshi-form/submit\",\"/bc-search-index/",
+    "自動返信のメール 0"
+   ]
+  },
+  "ST-005": {
+   "ok": 23,
+   "ng": [
+    "/contact/ 200→200 同じ 画像false"
+   ]
+  },
+  "ST-006": {
+   "ok": 7,
+   "ng": []
+  },
+  "ST-007": {
+   "ok": 5,
+   "ng": []
+  },
+  "ST-008": {
+   "ok": 9,
+   "ng": []
+  },
+  "ST-009": {
+   "ok": 7,
+   "ng": []
+  },
+  "ST-010": {
+   "ok": 4,
+   "ng": []
+  },
+  "ST-011": {
+   "ok": 7,
+   "ng": []
+  },
+  "ST-013": {
+   "ok": 6,
+   "ng": []
+  },
+  "ST-014": {
+   "ok": 5,
+   "ng": [
+    "元に戻ると管理者"
+   ]
+  },
+  "ST-015": {
+   "ok": 46,
+   "ng": []
+  },
+  "ST-016": {
+   "ok": 8,
+   "ng": []
+  },
+  "IT-037": {
+   "ok": 2,
+   "ng": []
+  },
+  "IT-038": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-042": {
+   "ok": 7,
+   "ng": []
+  },
+  "IT-043": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-049": {
+   "ok": 9,
+   "ng": []
+  },
+  "IT-050": {
+   "ok": 10,
+   "ng": [
+    "API 無いブログのID 200 ブログ記事「QA」を追加しました。 \"\"",
+    "API 無いカテゴリ 200 ブログ記事「QA」を追加しました。 \"\"",
+    "API 無い作成者 200 ブログ記事「QA」を追加しました。 \"\""
+   ]
+  },
+  "IT-053": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-058": {
+   "ok": 11,
+   "ng": []
+  },
+  "IT-070": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-071": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-072": {
+   "ok": 7,
+   "ng": [
+    "書いた本人Bには届かない"
+   ]
+  },
+  "IT-073": {
+   "ok": 4,
+   "ng": [
+    "メールは送られない"
+   ]
+  },
+  "IT-074": {
+   "ok": 3,
+   "ng": [
+    "管理API 500 An Internal Error Has Occurred."
+   ]
+  },
+  "IT-075": {
+   "ok": 10,
+   "ng": []
+  },
+  "IT-076": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-078": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-081": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-082": {
+   "ok": 3,
+   "ng": []
+  },
+  "IT-085": {
+   "ok": 7,
+   "ng": []
+  },
+  "IT-087": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-093": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-099": {
+   "ok": 7,
+   "ng": [
+    "GET contents/delete 500",
+    "GET contents/delete/15 500"
+   ]
+  },
+  "IT-103": {
+   "ok": 3,
+   "ng": []
+  },
+  "IT-106": {
+   "ok": 19,
+   "ng": [
+    "API utilities/clear_cache.json 200"
+   ]
+  },
+  "IT-107": {
+   "ok": 3,
+   "ng": [
+    "APIで別のサイトへ移らない"
+   ]
+  },
+  "IT-109": {
+   "ok": 2,
+   "ng": [
+    "テンプレートを消す 500 Error｜QA sqlite"
+   ]
+  },
+  "IT-111": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-112": {
+   "ok": 13,
+   "ng": [
+    "is_unique 引数なし 500"
+   ]
+  },
+  "IT-114": {
+   "ok": 6,
+   "ng": [
+    "  リダイレクト",
+    "  リダイレクト"
+   ]
+  },
+  "IT-115": {
+   "ok": 24,
+   "ng": []
+  },
+  "IT-117": {
+   "ok": 55,
+   "ng": [
+    "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 403 "
+   ]
+  },
+  "IT-119": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-139": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-147": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-154": {
+   "ok": 11,
+   "ng": [
+    "id 200 フィールド「QA」を追加しました。 \"\"",
+    "title 200 フィールド「QA」を追加しました。 \"\"",
+    "name 200 フィールド「QA」を追加しました。 \"\"",
+    "created 200 フィールド「QA」を追加しました。 \"\"",
+    "status 200 フィールド「QA」を追加しました。 \"\"",
+    "creator_id 200 フィールド「QA」を追加しました。 \"\"",
+    "published 200 フィールド「QA」を追加しました。 \"\"",
+    "custom_table_id 200 フィールド「QA」を追加しました。 \"\"",
+    "lft 200 フィールド「QA」を追加しました。 \"\"",
+    "64文字を超える 200 フィールド「QA」を追加しました。 \"\""
+   ]
+  },
+  "IT-162": {
+   "ok": 8,
+   "ng": []
+  },
+  "IT-173": {
+   "ok": 2,
+   "ng": []
+  },
+  "IT-176": {
+   "ok": 20,
+   "ng": []
+  },
+  "IT-184": {
+   "ok": 30,
+   "ng": [
+    "GET contents/delete 500  不正なリクエストです。"
+   ]
+  },
+  "IT-185": {
+   "ok": 74,
+   "ng": [
+    "運営者 API utilities/clear_cache 200 サーバーキャッシュを削除しました。",
+    "ルールなし /baser/admin 500",
+    "ルールなし /baser/admin/baser-core/dashboard/index 500",
+    "ルールなし /baser/admin/baser-core/dblogs/index 500",
+    "ルールなし /baser/admin/baser-core/users/edit_password 500",
+    "ルールなし /baser/admin/baser-core/contents/index 500",
+    "ルールなし /baser/admin/baser-core/pages/edit/2 500",
+    "ルールなし /baser/admin/baser-core/users/index 500"
+   ]
+  },
+  "IT-187": {
+   "ok": 22,
+   "ng": []
+  },
+  "IT-190": {
+   "ok": 13,
+   "ng": [
+    "users/view/abc.json 500 データベース処理中にエラーが発生しました。",
+    "users/index.json?limit=abc 500 An Internal Error Has Occurred."
+   ]
+  },
+  "IT-209": {
+   "ok": 8,
+   "ng": [
+    "API abc 500 An Internal Error Has Occurred. {\"message\":\"An Internal Error Has Occurred.\",\"url\":\"/bas",
+    "API abc/def 500 An Internal Error Has Occurred. {\"message\":\"An Internal Error Has Occurred.\",\"url\":\""
+   ]
+  },
+  "IT-212": {
+   "ok": 5,
+   "ng": [
+    "ファイルはそのまま",
+    "ケータイのサブサイト 500"
+   ]
+  },
+  "IT-215": {
+   "ok": 17,
+   "ng": []
+  },
+  "IT-218": {
+   "ok": 16,
+   "ng": [
+    "画面 テーマでない 200 テーマファイル「QaNot」を追加しました。 できた「QaNot」",
+    "画面 フォルダなし 200 テーマファイル「Readme.txt」を追加しました。 できた「」",
+    "API 親フォルダへ出る ../../webroot/x.php 500 500 データベース処理中にエラーが発生しました。アップロードしたZIPファイルの展開に失敗しました。 \"\" できた「」",
+    "API 先頭から外へ ../webroot/x.php 500 500 データベース処理中にエラーが発生しました。アップロードしたZIPファイルの展開に失敗しました。 \"\" できた「」",
+    "API 絶対パス 500 500 データベース処理中にエラーが発生しました。アップロードしたZIPファイルの展開に失敗しました。 \"\" できた「」",
+    "API バックスラッシュ 500 500 データベース処理中にエラーが発生しました。アップロードしたZIPファイルの展開に失敗しました。 \"\" できた「」",
+    "API テーマでない 200 200 テーマファイル「QaNot」を追加しました。 \"\" できた「QaNot」",
+    "API フォルダなし 200 200 テーマファイル「Readme.txt」を追加しました。 \"\" できた「」",
+    "API 中身が空 500 500 データベース処理中にエラーが発生しました。アップロードしたZIPファイルの展開に失敗しました。 \"\" できた「」",
+    "API 壊れたzip 500 500 データベース処理中にエラーが発生しました。アップロードしたZIPファイルの展開に失敗しました。 \"\" できた「」",
+    "API zipでないファイル 500 500 データベース処理中にエラーが発生しました。アップロードしたZIPファイルの展開に失敗しました。 \"\" できた「」",
+    "API 空 500 データベース処理中にエラーが発生しました。 \"\""
+   ]
+  },
+  "IT-219": {
+   "ok": 10,
+   "ng": [
+    "API BcThemeSampleCopy 500 データベース処理中にエラーが発生しました。テーマ「BcThemeSampleCopy」は、サイト「QA sqlite」で使用中のため削除できません。",
+    "API BcColumn 500 データベース処理中にエラーが発生しました。テーマ「BcColumn」は、サイト「英語サイト」で使用中のため削除できません。 \"\"",
+    "API %2E%2E 500 データベース処理中にエラーが発生しました。テーマ名が不正です。 \"\"",
+    "API ..%5Ctmp 500 データベース処理中にエラーが発生しました。テーマ名が不正です。 \"\"",
+    "API Nashi 500 データベース処理中にエラーが発生しました。テーマが見つかりません。 \"\"",
+    "API abc.def 500 データベース処理中にエラーが発生しました。テーマ名が不正です。 \"\""
+   ]
+  },
+  "IT-220": {
+   "ok": 43,
+   "ng": [
+    "API logo x.png(image/png) 200 テーマ設定を保存しました。 \"\" 値「logo.png」 config.css,logo.png",
+    "API logo x.php(image/png) 400 入力エラーです。内容を修正してください。 {\"logo\":{\"fileExt\":\"許可されていないファイルです。\"}} 値「logo.png",
+    "API main_image_1 x.png(image/png) 200 テーマ設定を保存しました。 \"\" 値「main_image_1.png」 config.css,logo.png,logo_",
+    "API main_image_1 x.php(image/png) 400 入力エラーです。内容を修正してください。 {\"main_image_1\":{\"fileExt\":\"許可されていないファイルで",
+    "画面 拡張子を変えたPHP 200 テーマ設定を保存しました。 「logo.png」 config.css,logo.png,main_image_1.png,main_image_1_thumb.p",
+    "画面で4色を空にして保存しても、テーマのconfig.cssが残る テーマ設定を保存しました。",
+    "そのあと色を入れると効く テーマ設定を保存しました。 /** * baserCMS : Based Website Development Project <https://basercms.net>"
+   ]
+  },
+  "IT-221": {
+   "ok": 47,
+   "ng": [
+    "コアの編集画面 200  デフォルトテーマのため編集できません。編集する場合は、テーマをコピーしてご利用ください。",
+    "コアの編集のAPI 200 ファイル「default.php」を更新しました。 \"\"",
+    "コアへの追加のAPI 200 ファイル「qa_core.php」を作成しました。 \"\"",
+    "API theme_files/view {\"type\":\"abc\",\"path\":\"default.php\"} 500 処理中にエラーが発生しました。 \"\" {\"entity\":null,\"mess",
+    "API theme_folders/index {\"type\":\"abc\",\"path\":\"\"} 500 データベース処理中にエラーが発生しました。テンプレートタイプが不正です。 \"\" {\"theme",
+    "API theme_folders/index {\"theme\":\"Nashi\",\"type\":\"layout\",\"path\":\"\"} 500 データベース処理中にエラーが発生しました。 \"\" {\"t",
+    "API theme_files/view {} 500 処理中にエラーが発生しました。 \"\" {\"entity\":null,\"message\":\"処理中にエラーが発生しました。\",\"errors\":n"
+   ]
+  },
+  "IT-224": {
+   "ok": 24,
+   "ng": [
+    "API 同じ名前 200 フォルダ「/qaapi2」を作成しました。 \"\"",
+    "名前「..」 画面 200  フォルダの作成に失敗しました。パスにテーマディレクトリ外への参照が含まれています。 API 500 An Internal Error Has Occurred. \"\" ",
+    "名前「../x」 画面 200  フォルダの作成に失敗しました。パスにテーマディレクトリ外への参照が含まれています。 API 500 An Internal Error Has Occurred. \"",
+    "名前「..%2Fx」 画面 200  フォルダの作成に失敗しました。パスにテーマディレクトリ外への参照が含まれています。 API 500 An Internal Error Has Occurred.",
+    "名前「」 画面 200  フォルダの作成に失敗しました。パスにテーマディレクトリ外への参照が含まれています。 API 500 An Internal Error Has Occurred. \"\" 編集",
+    "名前「日本語」 画面 200  フォルダの作成に失敗しました。パスにテーマディレクトリ外への参照が含まれています。 API 500 An Internal Error Has Occurred. \"\"",
+    "名前「a/b」 画面 200  フォルダの作成に失敗しました。パスにテーマディレクトリ外への参照が含まれています。 API 500 An Internal Error Has Occurred. \"\"",
+    "名前「.」 画面 200  フォルダの作成に失敗しました。パスにテーマディレクトリ外への参照が含まれています。 API 500 An Internal Error Has Occurred. \"\" 編",
+    "名前「a b」 画面 200  フォルダの作成に失敗しました。パスにテーマディレクトリ外への参照が含まれています。 API 500 An Internal Error Has Occurred. \"\"",
+    "名前「xxxxxxxxxxxx」 画面 200  フォルダの作成に失敗しました。パスにテーマディレクトリ外への参照が含まれています。 API 500 データベース処理中にエラーが発生しました。フォルダ",
+    "API elementの名前の変更 200 フォルダ名を「qaren」に変更しました。 \"\" layout,qaren",
+    "API elementの削除 200 フォルダ「」を削除しました。 \"\" layout",
+    "API layoutの名前の変更 200 フォルダ名を「qaren」に変更しました。 \"\" element,qaren",
+    "API layoutの削除 200 フォルダ「」を削除しました。 \"\" element",
+    "API edit /var/www/html/tmp 500 データベース処理中にエラーが発生しました。フォルダのリネームに失敗しました。書き込み権限に問題がある可能性があります。 \"\""
+   ]
+  },
+  "IT-225": {
+   "ok": 10,
+   "ng": [
+    "ほかの経路でテーマを変えたあと、今のテーマにコピーされる コアファイル archives.php を テーマ BcThemeSample の次のパスとしてコピーしました。 /plugins/BcThe",
+    "もう一度コピー 確認「本当に現在のテーマ「BcThemeSampleCopy」にコピーしてもいいですか？",
+    "フォルダごとコピー",
+    "API copy_to_theme「nashi.php」 200 コアファイル nashi.php を テーマ BcThemeSampleCopy の次のパスとしてコピーしました。\\n。 \"\"",
+    "API copy_to_theme「」 200 コアファイル  を テーマ BcThemeSampleCopy の次のパスとしてコピーしました。\\n。 \"\""
+   ]
+  },
+  "IT-226": {
+   "ok": 33,
+   "ng": [
+    "API GET bc-theme-config/theme_configs/view.json 200",
+    "config/setting.phpのallowedThemeEdit=falseが効く 200",
+    "allowedThemeEdit=false 画面 bc-theme-file/theme_files/view/BcFront/layout/default.php 200  デフォルトテーマのため"
+   ]
+  },
+  "IT-228": {
+   "ok": 109,
+   "ng": [
+    "幅375 baser-core/pages/edit/2 200 はみ出し401  Permissions policy violation: unload is not allowed in thi",
+    "幅1400 baser-core/pages/edit/2 200 はみ出し0  Permissions policy violation: unload is not allowed in this",
+    "幅375 bc-blog/blog_posts/add/1 200 はみ出し316  Permissions policy violation: unload is not allowed in th",
+    "幅375 bc-blog/blog_posts/edit/1/1 200 はみ出し372  Permissions policy violation: unload is not allowed in",
+    "幅1400 bc-blog/blog_posts/add/1 200 はみ出し0  Permissions policy violation: unload is not allowed in thi",
+    "幅1400 bc-blog/blog_posts/edit/1/1 200 はみ出し0  Permissions policy violation: unload is not allowed in "
+   ]
+  },
+  "IT-229": {
+   "ok": 46,
+   "ng": []
+  },
+  "IT-230": {
+   "ok": 13,
+   "ng": []
+  },
+  "IT-234": {
+   "ok": 38,
+   "ng": [
+    "画面 URL\"http://$(id)\" 302   export SITE_URL=\"http://(id)/\" 行の増え0",
+    "API URL\"http://$(id)\" 200 システム基本設定を更新しました。 \"\" export SITE_URL=\"http://(id)/\" 行の増え0",
+    "API フォームに無い項目 200 システム基本設定を更新しました。 \"\" qa_nashi=1 version=9.9.9"
+   ]
+  },
+  "IT-235": {
+   "ok": 13,
+   "ng": [
+    "未ログイン /nashi-page 404  → 404 「Error｜QA sqlite」"
+   ]
+  },
+  "IT-236": {
+   "ok": 1,
+   "ng": [
+    "画面 件数「0」 302 システム設定を保存しました。  保存「0」 一覧 200,200,200,200,200",
+    "API 件数「0」 200 システム基本設定を更新しました。 \"\" 保存「0」 一覧 200,200,200,200,200",
+    "画面 件数「-1」 302 システム設定を保存しました。  保存「-1」 一覧 200,200,200,200,200",
+    "API 件数「-1」 200 システム基本設定を更新しました。 \"\" 保存「-1」 一覧 200,200,200,200,200",
+    "画面 件数「abc」 302 システム設定を保存しました。  保存「abc」 一覧 500,500,500,500,200",
+    "API 件数「abc」 200 システム基本設定を更新しました。 \"\" 保存「abc」 一覧 500,500,500,500,200",
+    "画面 件数「100000」 302 システム設定を保存しました。  保存「100000」 一覧 200,200,200,200,200",
+    "API 件数「100000」 200 システム基本設定を更新しました。 \"\" 保存「100000」 一覧 200,200,200,200,200",
+    "画面 件数「」 302 システム設定を保存しました。  保存「」 一覧 200,200,200,200,200",
+    "API 件数「」 200 システム基本設定を更新しました。 \"\" 保存「」 一覧 200,200,200,200,200",
+    "画面 件数「1 or 1」 302 システム設定を保存しました。  保存「1 or 1」 一覧 500,500,500,500,200",
+    "API 件数「1 or 1」 200 システム基本設定を更新しました。 \"\" 保存「1 or 1」 一覧 500,500,500,500,200"
+   ]
+  },
+  "IT-238": {
+   "ok": 9,
+   "ng": []
+  },
+  "IT-239": {
+   "ok": 14,
+   "ng": [
+    "設定0 /docs 301 /docs/ 一覧=false 非公開=false",
+    "設定1 /docs 301 /docs/ 一覧=false 非公開=false"
+   ]
+  },
+  "IT-240": {
+   "ok": 7,
+   "ng": [
+    "改行モード0 enterMode=2 ylesSet\":\"default\",\"editorEnterBr\":\"0\",\"editorDomId\": 保存 \"一行目<br />\\r\\n二行目\" 公開側=t",
+    "スタイルの一覧 「ブロックスタイル Italic Title Subtitle Special Container インラインスタイル Marker Big Small Typewriter Comp",
+    "スタイルの一覧 「ブロックスタイル Italic Title Subtitle Special Container インラインスタイル Marker Big Small Typewriter Comp"
+   ]
+  },
+  "IT-242": {
+   "ok": 9,
+   "ng": [
+    "入れたプラグインの画面 404"
+   ]
+  },
+  "IT-244": {
+   "ok": 12,
+   "ng": []
+  },
+  "IT-246": {
+   "ok": 12,
+   "ng": [
+    "API download_log 500"
+   ]
+  },
+  "IT-249": {
+   "ok": 49,
+   "ng": []
+  },
+  "IT-250": {
+   "ok": 90,
+   "ng": [
+    "管理者 /baser/admin/bc-blog/blog_posts/index/1?limit=abc 500  An Internal Error Has Occurred.",
+    "API baser-core/pages/view/abc 500 データベース処理中にエラーが発生しました。 ",
+    "API bc-mail/mail_messages/index?mail_content_id=9999 500 データベース処理中にエラーが発生しました。 ",
+    "API baser-core/pages/index?limit=abc 500 An Internal Error Has Occurred. "
+   ]
+  },
+  "IT-254": {
+   "ok": 29,
+   "ng": [
+    "x.php. 断る 200",
+    "巨大な画素数 500  \"\" .png=20000x20000 ログ 2026-12-23 15:23:11 error: [Cake\\Error\\FatalErrorException] Fatal",
+    "ファイルが文字列 500 データベース処理中にエラーが発生しました。 \"\"",
+    "ファイル無し 500 データベース処理中にエラーが発生しました。ファイルが存在しません。 \"\"",
+    "upload_max_filesizeを超える 500 データベース処理中にエラーが発生しました。送信できるデータ量を超えています。 1M 以内のデータを送信してください。 \"\"",
+    "post_max_sizeを超える 200  \"\""
+   ]
+  },
+  "IT-257": {
+   "ok": 9,
+   "ng": [
+    "BのAPI 編集 500 データベース処理中にエラーが発生しました。ファイルの変更権限がありません。 \"\"",
+    "BのAPI 削除 500 データベース処理中にエラーが発生しました。ファイルの変更権限がありません。 \"\""
+   ]
+  },
+  "IT-259": {
+   "ok": 27,
+   "ng": []
+  },
+  "IT-264": {
+   "ok": 6,
+   "ng": [
+    "公開側 200 動いたもの 1,1,1,1,1,1",
+    "javascript:のリンクが無い",
+    "入力欄に戻る値 bge-title-h2 \"&gt;<script>alert(1)</script>&amp;",
+    "入力欄に戻る値 bge-text \"&gt;<script>alert(1)</script>&amp;",
+    "入力欄に戻る値 bge-th-0 \"&gt;<script>alert(1)</script>&amp;"
+   ]
+  },
+  "IT-265": {
+   "ok": 8,
+   "ng": [
+    "誤った値で500にならない"
+   ]
+  },
+  "IT-266": {
+   "ok": 15,
+   "ng": []
+  },
+  "IT-268": {
+   "ok": 12,
+   "ng": []
+  },
+  "IT-269": {
+   "ok": 2,
+   "ng": [
+    "書く 200 /bc_front/css/colorbox/colorbox-1.6.1.css,/bc_theme_sample/css/bge_style.css,/bc_burger_edito"
+   ]
+  },
+  "IT-270": {
+   "ok": 3,
+   "ng": []
+  },
+  "IT-275": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-276": {
+   "ok": 19,
+   "ng": [
+    "テンプレート名 \"../../../qa_t\" 保存 200 公開側 500 「」",
+    "テンプレート名 \"../../../../../tmp/qa_t\" 保存 200 公開側 500 「」",
+    "テンプレート名 [\"a\"] 保存 200 公開側 500 「」"
+   ]
+  },
+  "IT-277": {
+   "ok": 4,
+   "ng": []
+  },
+  "IT-278": {
+   "ok": 6,
+   "ng": [
+    "存在しないIDが保存されない 9999,9999,9999"
+   ]
+  },
+  "IT-279": {
+   "ok": 15,
+   "ng": [
+    "本文に書く 前 [BcBaser.getWidgetArea 4] 後",
+    "編集リンク config/setting.php ログイン中 200 ",
+    "編集リンク テーマの設定 ログイン中 200 "
+   ]
+  },
+  "IT-280": {
+   "ok": 36,
+   "ng": []
+  },
+  "IT-288": {
+   "ok": 31,
+   "ng": [
+    "canonical_url \"javascript:alert(1)\" 保存 \"javascript:alert(1)\" 出力 [\"javascript:alert(1)\"] ",
+    "canonical_url \"JaVaScRiPt:alert(1)\" 保存 \"JaVaScRiPt:alert(1)\" 出力 [\"http://qa-sqlite.localhost:48081/J",
+    "canonical_url \"data:text/html,x\" 保存 \"data:text/html,x\" 出力 [\"http://qa-sqlite.localhost:48081/data:te",
+    "canonical_url \"//evil.example/x\" 保存 \"//evil.example/x\" 出力 [\"//evil.example/x\"] ",
+    "canonical_url \"http://\" 保存 \"http://\" 出力 [\"http://\"] ",
+    "canonical_url \"\\\"><script>alert(1)</script>\" 保存 \"\\\"><script>alert(1)</script>\" 出力 [\"http://qa-sqlite",
+    "og_url \"javascript:alert(1)\" 保存 \"javascript:alert(1)\" 出力 [\"javascript:alert(1)\"] ",
+    "og_url \"JaVaScRiPt:alert(1)\" 保存 \"JaVaScRiPt:alert(1)\" 出力 [\"http://qa-sqlite.localhost:48081/JaVaScRi",
+    "og_url \"data:text/html,x\" 保存 \"data:text/html,x\" 出力 [\"http://qa-sqlite.localhost:48081/data:text/html",
+    "og_url \"//evil.example/x\" 保存 \"//evil.example/x\" 出力 [\"//evil.example/x\"] ",
+    "og_url \"http://\" 保存 \"http://\" 出力 [\"http://\"] ",
+    "og_url \"\\\"><script>alert(1)</script>\" 保存 \"\\\"><script>alert(1)</script>\" 出力 [\"http://qa-sqlite.localh",
+    "画像 x.php.png {\"m\":\"固定ページ「会社案内」を更新しました。 http://qa-sqlite.localhost:48081/about \",\"v\":\"\"}",
+    "256字 入力エラーです。内容を修正してください。 "
+   ]
+  },
+  "IT-295": {
+   "ok": 43,
+   "ng": [
+    "cookieだけ 403"
+   ]
+  },
+  "IT-296": {
+   "ok": 21,
+   "ng": [
+    "管理者 本文 script MCP 断る Entity save failure. Found the following errors (contents.co ／ 画面 保存 <script>al",
+    "管理者 本文 onerror MCP 断る Entity save failure. Found the following errors (contents.co ／ 画面 保存 <img src=",
+    "管理者 本文 javascript MCP 断る Entity save failure. Found the following errors (contents.co ／ 画面 保存 <a hre",
+    "管理者 本文 PHP MCP 断る Entity save failure. Found the following errors (contents.co ／ 画面 保存 <?php echo \"P",
+    "管理者 本文 svg MCP 断る Entity save failure. Found the following errors (contents.co ／ 画面 保存 <svg onload=a",
+    "管理者 本文 iframe MCP 断る Entity save failure. Found the following errors (contents.co ／ 画面 保存 <iframe sr",
+    "管理者 本文 script大文字 MCP 断る Entity save failure. Found the following errors (contents.co ／ 画面 保存 <ScRiPt",
+    "管理者 ブログの本文 script MCP 断る Entity save failure. Found the following errors (detail.cont ／ 画面 保存",
+    "管理者 ブログの本文 onerror MCP 断る Entity save failure. Found the following errors (detail.cont ／ 画面 保存",
+    "管理者 ブログの本文 javascript MCP 断る Entity save failure. Found the following errors (detail.cont ／ 画面 保存"
+   ]
+  },
+  "IT-301": {
+   "ok": 16,
+   "ng": [
+    "画像 拡張子なし 登録 image=template9.png テンプレート「im 拡張子なし」を追加しました  増えたファイル template9.png",
+    "画像 PHPをpngの名前で 登録 image=template10.png テンプレート「im PHPをpngの名前で」を追加しました  増えたファイル template10.png",
+    "　大きすぎる画像は登録されない"
+   ]
+  },
+  "IT-302": {
+   "ok": 20,
+   "ng": []
+  },
+  "IT-304": {
+   "ok": 23,
+   "ng": []
+  },
+  "IT-306": {
+   "ok": 4,
+   "ng": [
+    "別のセッション 500 text/html; charset=UTF-8 6772バイト",
+    "書き換え /baser-core/uploads/tmp/medium/no_such.png 500 text/html; charset=UTF-8 6734バイト ",
+    "書き換え /baser-core/uploads/tmp/medium/no_such.php 500 text/html; charset=UTF-8 6734バイト ",
+    "書き換え /baser-core/uploads/tmp/medium/../../../config/.env 500 text/html; charset=UTF-8 6752バイト ",
+    "書き換え /baser-core/uploads/tmp/medium/large/no.png 500 text/html; charset=UTF-8 6736バイト ",
+    "書き換え /baser-core/uploads/tmp/medium/42623180_att_8409118398817.png.php 500 text/html; charset=UTF-8 ",
+    "書き換え /baser-core/uploads/tmp/medium/ 500 text/html; charset=UTF-8 6712バイト ",
+    "書き換え /baser-core/uploads/tmp/medium/a/b/c.png 500 text/html; charset=UTF-8 6730バイト ",
+    "送信のあと {\"s\":500,\"len\":6772,\"ty\":\"text/html; charset=UTF-8\"}"
+   ]
+  },
+  "IT-310": {
+   "ok": 2,
+   "ng": []
+  },
+  "IT-311": {
+   "ok": 12,
+   "ng": []
+  },
+  "IT-312": {
+   "ok": 60,
+   "ng": []
+  },
+  "IT-313": {
+   "ok": 12,
+   "ng": []
+  },
+  "IT-326": {
+   "ok": 5,
+   "ng": [
+    "　見た目が同じ"
+   ]
+  },
+  "IT-327": {
+   "ok": 8,
+   "ng": []
+  },
+  "IT-328": {
+   "ok": 5,
+   "ng": [
+    "　クラスがつく \"bgb-title\""
+   ]
+  },
+  "IT-331": {
+   "ok": 14,
+   "ng": [
+    "　項目のヘルプ 1/5（全5） 出ない 1,2,3,4",
+    "　項目のヘルプ 1/4（全4） 出ない 1,2,3",
+    "一覧の画像を押して拡大 行のチェック 1"
+   ]
+  },
+  "IT-332": {
+   "ok": 37,
+   "ng": []
+  },
+  "IT-333": {
+   "ok": 10,
+   "ng": [
+    "YouTube https://www.youtube.com/shorts/abcdefghij1 → [\"https://www.youtube.com/shorts/abcdefghij1\",\"",
+    "YouTube https://www.youtube.com/live/abcdefghij3 → [\"https://www.youtube.com/live/abcdefghij3\",\"//im",
+    "YouTube \"><script>alert(1)</script> → [\"\\\"><script>alert(1)</script>\",\"//img.youtube.com/vi/\\\"><scri"
+   ]
+  },
+  "IT-334": {
+   "ok": 8,
+   "ng": [
+    "config/setting.php が効く（DFの読み込み順）",
+    "テーマの設定 loadCSS.bge_style_default=false [[\"/bc_front/css/colorbox/colorbox-1.6.1.css\",\"/bc_theme_samp",
+    "テーマの設定 loadCSS.bge_style=false [[\"/bc_front/css/colorbox/colorbox-1.6.1.css\",\"/bc_burger_editor/css/",
+    "テーマの設定 loadCSS.colorbox=false [[\"/bc_front/css/colorbox/colorbox-1.6.1.css\",\"/bc_burger_editor/css/b"
+   ]
+  },
+  "IT-336": {
+   "ok": 62,
+   "ng": [
+    "BcColumn PC /contact/ 200 404 /css/admin/jquery-ui/jquery-ui.min.css 開けない画像   横はみ出し0",
+    "BcColumn SP /contact/ 200 404 /css/admin/jquery-ui/jquery-ui.min.css 開けない画像   横はみ出し0",
+    "　先頭へ戻る 1981→1981"
+   ]
+  },
+  "IT-339": {
+   "ok": 32,
+   "ng": [
+    "管理APIだけ有効（公開APIは無効）でJWT 403 baser APIは許可されていません。"
+   ]
+  },
+  "IT-340": {
+   "ok": 23,
+   "ng": [
+    "　設定どおり",
+    "下書きの本文は出ない  下書きつきのページの本文です。 作成日 2026/12/22 21:07 ≪ 試しのエイリアス "
+   ]
+  },
+  "IT-344": {
+   "ok": 45,
+   "ng": []
+  },
+  "IT-351": {
+   "ok": 5,
+   "ng": []
+  },
+  "IT-354": {
+   "ok": 39,
+   "ng": []
+  },
+  "IT-355": {
+   "ok": 20,
+   "ng": [
+    "API QaTrav 500 データベース処理中にエラーが発生しました。アップロードしたZIPファイルの展開に失敗しました。 増えたもの [] 内部情報 ",
+    "API QaNo 500 データベース処理中にエラーが発生しました。ZIPファイルをアップロードしてください。 増えたもの [] 内部情報 "
+   ]
+  },
+  "IT-356": {
+   "ok": 34,
+   "ng": []
+  },
+  "IT-358": {
+   "ok": 22,
+   "ng": []
+  },
+  "IT-359": {
+   "ok": 21,
+   "ng": []
+  },
+  "IT-360": {
+   "ok": 20,
+   "ng": []
+  },
+  "IT-365": {
+   "ok": 17,
+   "ng": []
+  },
+  "IT-375": {
+   "ok": 10,
+   "ng": []
+  },
+  "ST-001": {
+   "ok": 15,
+   "ng": []
+  },
+  "ST-012": {
+   "ok": 1,
+   "ng": [
+    "メニューに出ない項目で開けたもの baser-core/dblogs/index 200",
+    "APIで断られなかったもの POST baser-core/utilities/clear_cache 200、GET baser-core/dblogs/index 200、GET bc-theme"
+   ]
+  }
+ }
+}

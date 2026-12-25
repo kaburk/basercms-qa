@@ -1,0 +1,3 @@
+#!/bin/bash
+# Mac の sips のうち、巡回で使う2つの形だけを ImageMagick で行う（Linux用）
+if [ "$1" = -s ]; then convert "$4" "$3:$6"; else f="${@: -1}"; echo "$f"; identify -format '  pixelWidth: %w\n  pixelHeight: %h\n' "$f[0]"; fi

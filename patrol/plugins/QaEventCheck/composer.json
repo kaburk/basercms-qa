@@ -1,0 +1,5 @@
+{
+    "name": "qa/qa-event-check",
+    "type": "cakephp-plugin",
+    "autoload": {"psr-4": {"QaEventCheck\\": "src/"}}
+}
